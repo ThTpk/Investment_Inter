@@ -97,6 +97,14 @@
   const fmtMUsd = (v, d = 1) => (U() ? U().fmtMUsd(v, d) : String(v ?? '—'));
   const fmtThaiDate = (s) => (U() ? U().fmtThaiDate(s) : String(s ?? '—'));
   const fmtShortDate = (s) => (U() ? U().fmtShortDate(s) : String(s ?? ''));
+  function addMonthsThai(isoStr, addMonths) {
+    if (!isoStr) return '—';
+    const parts = String(isoStr).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return isoStr;
+    const d = new Date(Date.UTC(parts[0], parts[1] - 1 + addMonths, parts[2]));
+    const iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    return fmtThaiDate(iso);
+  }
   const colors = () => (U() ? U().getChartColors() : { text: '#334155', muted: '#64748b', grid: 'rgba(15,23,42,0.08)', tooltipBg: '#0f172a', tooltipBorder: '#1e293b', surface: '#ffffff' });
 
   function sliceTf(arr, tf) {
@@ -238,6 +246,7 @@
     `;
 
     renderLtBudgetViews();
+    renderLtPortfolioNote();
     renderLtKpis();
     renderLtCharts();
     renderLtStockSelector();
@@ -279,6 +288,75 @@
 
     renderLtCoreAndWatchlistCards();
     if (S.charts.ltAlloc) renderLtAllocChart();
+  }
+
+  function renderLtPortfolioNote() {
+    const el = document.getElementById('ltPortfolioNote');
+    if (!el || !S.ltData) return;
+    const d = S.ltData;
+    const asOf = d.metadata?.data_as_of_date || '2026-12-17';
+    const rp = d.recommended_portfolio;
+    const pm = rp.portfolio_weighted_metrics;
+    const sc = pm.scenario_expected_returns;
+    const coreStr = (rp.core_holdings || []).map((h) => `${h.symbol} ${h.weight_pct}%`).join(', ');
+    const watchStr = (d.watchlist || []).map((w) => w.symbol).join(', ');
+    const startThai = fmtThaiDate(asOf);
+    const m3Thai = addMonthsThai(asOf, 3);
+    const m6Thai = addMonthsThai(asOf, 6);
+
+    el.innerHTML = `
+      <div class="port-note-head">
+        <div class="port-note-title-wrap">
+          <span class="port-note-kicker">Recommended Portfolio Note · หุ้นสหรัฐฯ ระยะยาว 3–5 ปี+</span>
+          <h3 class="port-note-title">📌 หมายเหตุพอร์ตแนะนำ (Quality Value &amp; Moat) &amp; รอบทบทวน 3 / 6 เดือน</h3>
+        </div>
+        <div class="port-note-milestones num">
+          <span class="milestone-pill">เริ่มแผน: ${esc(startThai)}</span>
+          <span class="milestone-pill milestone-pill-3m">เช็กผล 3 เดือน: ${esc(m3Thai)}</span>
+          <span class="milestone-pill milestone-pill-6m">Rebalance 6 เดือน: ${esc(m6Thai)}</span>
+        </div>
+      </div>
+      <div class="port-note-grid">
+        <div class="port-note-col port-note-col-1">
+          <div class="port-note-col-head">
+            <span class="port-note-num">1</span>
+            <h4 class="port-note-col-title">แนวทางจัดพอร์ตแนะนำ (Why &amp; How)</h4>
+          </div>
+          <p class="port-note-body">
+            จัดสรร<strong>หุ้น Compounders ${pm.equity_weight_pct}% ข้าม 6 กลุ่ม GICS</strong> (${esc(coreStr)}) คู่กับ<strong>เงินสด/US T-Bill ${pm.cash_tbill_reserve_pct}% (${pm.cash_tbill_yield_assumption_pct.toFixed(2)}%)</strong> โดยเป็น Wide Moat ถึง <strong>${pm.wide_moat_share_of_equity_pct.toFixed(1)}%</strong> ของส่วนหุ้น, <strong>MOS เฉลี่ย ${pm.weighted_margin_of_safety_pct.toFixed(2)}%</strong> และ <strong>ROIC−WACC Spread +${pm.weighted_roic_minus_spot_wacc_non_bank_pct.toFixed(2)}%</strong>
+          </p>
+          <p class="port-note-body">
+            ทยอยสะสมเมื่อราคาอยู่ใน <strong>Buy Zone</strong> รับผลตอบแทนผู้ถือหุ้นรวมซื้อหุ้นคืน <strong>~${pm.weighted_total_shareholder_yield_equity_pct.toFixed(2)}%</strong> และสำรอง T-Bill ${pm.cash_tbill_reserve_pct}% รอจังหวะตลาดปรับฐาน
+          </p>
+        </div>
+
+        <div class="port-note-col port-note-col-2">
+          <div class="port-note-col-head">
+            <span class="port-note-num">2</span>
+            <h4 class="port-note-col-title">เช็กพอยต์ครบ 3 เดือน &amp; 6 เดือน (Return vs Plan)</h4>
+          </div>
+          <ul class="port-note-list">
+            <li>ตรวจ <strong>Total Return จริง ($ USD)</strong> เทียบแผน 1Y Base <strong class="num">${fmtPct(sc.base.total_portfolio_1y_fy2027e_roi_pct, true)}</strong> (Bull <span class="num">${fmtPct(sc.bull.total_portfolio_1y_fy2027e_roi_pct, true)}</span> / Bear <span class="num">${fmtPct(sc.bear.total_portfolio_1y_fy2027e_roi_pct, true)}</span>) และเส้นทางสู่ 3Y CAGR <strong class="num">${fmtPct(sc.base.total_portfolio_3y_cagr_pct, true)}</strong></li>
+            <li>เทียบดัชนี <strong>S&amp;P 500</strong>, ตรวจงบ/ROIC รายไตรมาสว่าไม่เข้าเงื่อนไข Thesis Breakers และเช็ก Max Drawdown</li>
+          </ul>
+          <div class="port-note-callout">
+            <strong>รอบ 3 เดือน (${esc(m3Thai)}):</strong> ใช้ตรวจติดตามผลและคูเมืองธุรกิจเป็นหลัก <strong>ยังไม่ปรับพอร์ตใหญ่</strong> หากพื้นฐานไม่เปลี่ยน
+          </div>
+        </div>
+
+        <div class="port-note-col port-note-col-3">
+          <div class="port-note-col-head">
+            <span class="port-note-num">3</span>
+            <h4 class="port-note-col-title">กติกาปรับพอร์ตทุก 6 เดือน (Semi-Annual Rebalancing)</h4>
+          </div>
+          <ul class="port-note-list">
+            <li>เมื่อครบ 6 เดือน (<strong>${esc(m6Thai)}</strong>) และ<strong>ทุกๆ 6 เดือนถัดไป</strong> ทำการ <strong>Rebalance พอร์ต</strong> ดึงน้ำหนักหุ้นและ T-Bill กลับสู่กรอบ ${pm.equity_weight_pct}/${pm.cash_tbill_reserve_pct}</li>
+            <li>ทยอยขายทำกำไรตัวที่ราคาวิ่งเกิน Base Fair Value หรือพื้นฐาน/คูเมืองอ่อนลง</li>
+            <li>สับเปลี่ยนหุ้นจาก <strong>Watchlist (${esc(watchStr)})</strong> ที่ย่อเข้า Buy Zone เข้ามาแทน</li>
+          </ul>
+        </div>
+      </div>
+    `;
   }
 
   function renderLtKpis() {
@@ -1107,6 +1185,7 @@
     `;
 
     renderHgBudgetViews();
+    renderHgPortfolioNote();
     renderHgKpis();
     renderHgCharts();
     document.getElementById('hgForensicList').innerHTML = (d.executive_summary.key_forensic_findings || [])
@@ -1155,6 +1234,76 @@
 
     renderHgAuditSection();
     if (S.charts.hgAlloc) renderHgAllocChart();
+  }
+
+  function renderHgPortfolioNote() {
+    const el = document.getElementById('hgPortfolioNote');
+    if (!el || !S.hgData) return;
+    const d = S.hgData;
+    const asOf = d.metadata?.data_as_of_date || '2026-12-17';
+    const pr = d.portfolio_recommendation;
+    const liq = pr.liquidity_capacity_analysis_usd;
+    const r1 = pr.portfolio_expected_roi_fy2027e_1y;
+    const r2 = pr.portfolio_expected_roi_fy2028e_2y_cumulative;
+    const allocStr = (pr.allocations || []).map((a) => `${a.symbol} ${a.weight_pct}%`).join(', ');
+    const watchStr = (pr.watchlist_symbols || []).join(', ');
+    const startThai = fmtThaiDate(asOf);
+    const m3Thai = addMonthsThai(asOf, 3);
+    const m6Thai = addMonthsThai(asOf, 6);
+
+    el.innerHTML = `
+      <div class="port-note-head">
+        <div class="port-note-title-wrap">
+          <span class="port-note-kicker">Recommended Portfolio Note · หุ้นนอกสายตาสหรัฐฯ (US Hidden Gems)</span>
+          <h3 class="port-note-title">📌 หมายเหตุพอร์ตแนะนำ (US Hidden Gems นอก S&amp;P 100) &amp; รอบทบทวน 3 / 6 เดือน</h3>
+        </div>
+        <div class="port-note-milestones num">
+          <span class="milestone-pill">เริ่มแผน: ${esc(startThai)}</span>
+          <span class="milestone-pill milestone-pill-3m">เช็กผล 3 เดือน: ${esc(m3Thai)}</span>
+          <span class="milestone-pill milestone-pill-6m">Rebalance 6 เดือน: ${esc(m6Thai)}</span>
+        </div>
+      </div>
+      <div class="port-note-grid">
+        <div class="port-note-col port-note-col-1">
+          <div class="port-note-col-head">
+            <span class="port-note-num">1</span>
+            <h4 class="port-note-col-title">แนวทางจัดพอร์ตแนะนำ (Why &amp; How)</h4>
+          </div>
+          <p class="port-note-body">
+            คัด <strong>6 หุ้นนอก S&amp;P 100 ผ่านการตรวจกับดัก 6 ด้าน</strong> (${esc(allocStr)} = 100% ของส่วนย่อย Hidden Gems) โดยแนะนำจัดสรรเป็น<strong>ส่วนเสริม 10%–20% ของพอร์ตรวม</strong> โดยถึง <strong>${pr.net_cash_portfolio_weight_pct.toFixed(0)}%</strong> เป็นบริษัทฐานะเงินสดสุทธิ (Net Cash) ลดความเสี่ยงดอกเบี้ย Fed สูง
+          </p>
+          <p class="port-note-body">
+            จำกัดน้ำหนักรายตัวไม่เกิน ${pr.max_single_stock_weight_pct}% สภาพคล่องพอร์ตรองรับได้สูงถึง <strong>~${fmtMUsd(liq.max_clean_portfolio_size_5d_usd_m, 1)}</strong> ใน 5 วันทำการ (คอขวดที่ ${esc(liq.binding_bottleneck_stock)}) และคัดออกหุ้นกับดักมูลค่า (INMD, UFPI)
+          </p>
+        </div>
+
+        <div class="port-note-col port-note-col-2">
+          <div class="port-note-col-head">
+            <span class="port-note-num">2</span>
+            <h4 class="port-note-col-title">เช็กพอยต์ครบ 3 เดือน &amp; 6 เดือน (Return vs Plan)</h4>
+          </div>
+          <ul class="port-note-list">
+            <li>ตรวจ <strong>Total Return จริง ($ USD)</strong> เทียบแผน FY2027E Base <strong class="num">${fmtPct(r1.base_pct, true)}</strong> (Bull <span class="num">${fmtPct(r1.bull_pct, true)}</span> / Bear <span class="num">${fmtPct(r1.bear_pct, true)}</span>) และเป้าหมายสะสม 2 ปี <strong class="num">${fmtPct(r2.base_pct, true)}</strong></li>
+            <li>เทียบดัชนี <strong>S&amp;P 500 / Russell 2000</strong>, ตรวจงบ/กระแสเงินสด CFO, Red Flags รายตัว และ Max Drawdown</li>
+          </ul>
+          <div class="port-note-callout">
+            <strong>รอบ 3 เดือน (${esc(m3Thai)}):</strong> ใช้ตรวจติดตามผลและคุณภาพงบเป็นหลัก <strong>ยังไม่ปรับพอร์ตใหญ่</strong> หากพื้นฐานไม่เปลี่ยนและไม่พบสัญญาณกับดักหรือหลุดจุดตัดความเสี่ยง
+          </div>
+        </div>
+
+        <div class="port-note-col port-note-col-3">
+          <div class="port-note-col-head">
+            <span class="port-note-num">3</span>
+            <h4 class="port-note-col-title">กติกาปรับพอร์ตทุก 6 เดือน (Semi-Annual Rebalancing)</h4>
+          </div>
+          <ul class="port-note-list">
+            <li>เมื่อครบ 6 เดือน (<strong>${esc(m6Thai)}</strong>) และ<strong>ทุกๆ 6 เดือนถัดไป</strong> ทำการ <strong>Rebalance พอร์ต</strong> ดึงน้ำหนักรายตัวไม่ให้เกินเพดาน ${pr.max_single_stock_weight_pct}% และคุมสัดส่วนเงินสดตามแผน</li>
+            <li>ขายทำกำไรตัวที่ Re-rate เกินมูลค่าเหมาะสมหรือพื้นฐาน/กระแสเงินสดเปลี่ยนไป</li>
+            <li>พิจารณาสับเปลี่ยนหุ้นจาก <strong>Watchlist (${esc(watchStr)})</strong> เข้ามาแทนตัวที่ถูกลดน้ำหนักหรือถูกตัดออก</li>
+          </ul>
+        </div>
+      </div>
+    `;
   }
 
   function renderHgKpis() {

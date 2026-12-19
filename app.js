@@ -131,6 +131,86 @@
     return `${Number(parts[2])} ${months[Number(parts[1]) - 1]}`;
   }
 
+  function addMonthsThai(isoStr, addMonths) {
+    if (!isoStr) return '—';
+    const parts = String(isoStr).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return isoStr;
+    const d = new Date(Date.UTC(parts[0], parts[1] - 1 + addMonths, parts[2]));
+    const iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    return fmtThaiDate(iso);
+  }
+
+  function renderMediumPortfolioNote() {
+    const el = document.getElementById('medPortfolioNote');
+    if (!el || !STATE.data) return;
+    const d = STATE.data;
+    const asOf = d.metadata?.as_of_date || '2026-12-17';
+    const ps = d.portfolio_summary || {};
+    const mb = d.macro_backdrop || {};
+    const fy = ps.fy2027e_scenario_roi_pct || {};
+    const tot = fy.total_portfolio_with_tbill || {};
+    const eq = fy.equity_sleeve || {};
+    const coreStr = (d.core_portfolio || []).map((s) => `${s.symbol} ${s.weight_pct}%`).join(', ');
+    const watchStr = (d.watchlist || []).map((s) => s.symbol).join(', ');
+    const startThai = fmtThaiDate(asOf);
+    const m3Thai = addMonthsThai(asOf, 3);
+    const m6Thai = addMonthsThai(asOf, 6);
+
+    el.innerHTML = `
+      <div class="port-note-head">
+        <div class="port-note-title-wrap">
+          <span class="port-note-kicker">Recommended Portfolio Note · วินัยการลงทุนและรอบทบทวน</span>
+          <h3 class="port-note-title">📌 หมายเหตุพอร์ตแนะนำ (หุ้นสหรัฐฯ ระยะกลาง 6 เดือน) &amp; รอบทบทวน 3 / 6 เดือน</h3>
+        </div>
+        <div class="port-note-milestones num">
+          <span class="milestone-pill">เริ่มแผน: ${escapeHtml(startThai)}</span>
+          <span class="milestone-pill milestone-pill-3m">เช็กผล 3 เดือน: ${escapeHtml(m3Thai)}</span>
+          <span class="milestone-pill milestone-pill-6m">Rebalance 6 เดือน: ${escapeHtml(m6Thai)}</span>
+        </div>
+      </div>
+      <div class="port-note-grid">
+        <div class="port-note-col port-note-col-1">
+          <div class="port-note-col-head">
+            <span class="port-note-num">1</span>
+            <h4 class="port-note-col-title">แนวทางจัดพอร์ตแนะนำ (Why &amp; How)</h4>
+          </div>
+          <p class="port-note-body">
+            จัดสรร<strong>หุ้นหลักสหรัฐฯ 6 ตัว ${ps.equity_weight_pct}%</strong> (${escapeHtml(coreStr)}) คู่กับ<strong>เงินสด/USD T-Bill ${ps.cash_weight_pct}% (~${ps.cash_tbill_yield_pct.toFixed(1)}%/ปี)</strong> เพื่อรับมือภาวะดอกเบี้ย Fed สูง (${escapeHtml(mb.fed_policy?.current_target_range_pct || '4.00%–4.25%')}) ผสานผู้นำ AI คุณภาพ การเงินที่ได้ประโยชน์จากดอกเบี้ยสูง สุขภาพ และพลังงานกันชนพอร์ต
+          </p>
+          <p class="port-note-body">
+            ทยอยเข้าซื้อ <strong>3 ไม้ตามโซนแนวรับ</strong> พร้อม Stop Loss ชัดเจนคุมเพดาน Max Drawdown พอร์ตไม่เกิน <strong>${fmtPct(ps.max_drawdown_ceiling_pct)}</strong> (หมายเหตุ: ปันผลสหรัฐฯ หักภาษี 15% เมื่อยื่น W-8BEN และคำนวณในสกุล $ USD)
+          </p>
+        </div>
+
+        <div class="port-note-col port-note-col-2">
+          <div class="port-note-col-head">
+            <span class="port-note-num">2</span>
+            <h4 class="port-note-col-title">เช็กพอยต์ครบ 3 เดือน &amp; 6 เดือน (Return vs Plan)</h4>
+          </div>
+          <ul class="port-note-list">
+            <li>ตรวจ <strong>Total Return จริง ($ USD ราคา + ปันผล + T-Bill)</strong> เทียบแผน FY2027E Base <strong class="num">${fmtPct(tot.base, true)}</strong> (เฉพาะหุ้น ${fmtPct(eq.base, true)} · กรอบพอร์ตรวม Bull <span class="num">${fmtPct(tot.bull, true)}</span> / Bear <span class="num">${fmtPct(tot.bear, true)}</span>)</li>
+            <li>เทียบดัชนี <strong>S&amp;P 500</strong>, ตรวจงบ/กำไรรายไตรมาส, ดอกเบี้ย Fed/US 10Y และเช็ก <strong>Max Drawdown</strong></li>
+          </ul>
+          <div class="port-note-callout">
+            <strong>รอบ 3 เดือน (${escapeHtml(m3Thai)}):</strong> ใช้ตรวจติดตามผลเทียบแผนเป็นหลัก <strong>ยังไม่ปรับพอร์ตใหญ่</strong> หากพื้นฐานไม่เปลี่ยนและราคาไม่หลุด Stop Loss
+          </div>
+        </div>
+
+        <div class="port-note-col port-note-col-3">
+          <div class="port-note-col-head">
+            <span class="port-note-num">3</span>
+            <h4 class="port-note-col-title">กติกาปรับพอร์ตทุก 6 เดือน (Semi-Annual Rebalancing)</h4>
+          </div>
+          <ul class="port-note-list">
+            <li>เมื่อครบ 6 เดือน (<strong>${escapeHtml(m6Thai)}</strong>) และ<strong>ทุกๆ 6 เดือนถัดไป</strong> จึงทำการ <strong>Rebalance พอร์ต</strong> ดึงน้ำหนักหุ้นและ T-Bill กลับสู่เป้าหมาย ${ps.equity_weight_pct}/${ps.cash_weight_pct}</li>
+            <li>ขายทำกำไรหุ้นที่ราคาเกินมูลค่าเหมาะสม (TP2 / Consensus) หรือพื้นฐาน/มาร์จิ้นเปลี่ยนไป</li>
+            <li>สับเปลี่ยนหุ้นจาก <strong>Watchlist (${escapeHtml(watchStr)})</strong> เข้ามาแทนตัวที่ถูกลดน้ำหนักหรือถูกตัดออก</li>
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
   function getTrendClass(status) {
     const s = (status || '').toLowerCase();
     if (s.includes('up')) return 'trend-uptrend';
@@ -2349,6 +2429,7 @@
       STATE.data = await res.json();
 
       renderHero();
+      renderMediumPortfolioNote();
       renderKpis();
       renderCharts();
       renderExplorerSelector();
