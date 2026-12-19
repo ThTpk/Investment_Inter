@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แพลตฟอร์มลงทุนหุ้นสหรัฐฯ ครบ 3 กลยุทธ์ — ระยะกลาง 6 เดือน • ระยะยาว 3–5 ปี+ • หุ้นนอกสายตา</title>
+  <meta name="description" content="แพลตฟอร์มภาษาไทยสรุปแผนการลงทุนหุ้นสหรัฐอเมริกา (USD) ครบ 3 กลยุทธ์: ระยะกลาง 6 เดือน (พอร์ตสมดุล 80/20), ระยะยาว 3–5 ปี+ (คุณภาพสูง & คูเมืองธุรกิจ) และหุ้นนอกสายตา (US Hidden Gems & ตรวจกับดัก 6 ด้าน) พร้อมกราฟราคา WACC/ROI และประมาณการ 3 สถานการณ์" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">US</span>
+        <div class="brand-text">
+          <span class="brand-title">แผนลงทุนหุ้นสหรัฐฯ</span>
+          <span class="brand-sub">US Equity · 3 กลยุทธ์ ($ USD)</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+        <a href="#overview">KPI</a>
+        <a href="#charts">กราฟพอร์ต</a>
+        <a href="#stock-prices">กราฟราคาหุ้น</a>
+        <a href="#core-portfolio">พอร์ตหลัก 6 หุ้น</a>
+        <a href="#wacc-indicators">WACC &amp; ตัวชี้วัด</a>
+        <a href="#projections">ประมาณการ 2570</a>
+        <a href="#watchlist">จับตา &amp; คัดออก</a>
+        <a href="#risk-roadmap">แผน 6 เดือน</a>
+        <a href="#macro-sources">มหภาค &amp; อ้างอิง</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a
+          href="https://thtpk.github.io/SET_Investment/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-crosslink"
+          title="เปิดแพลตฟอร์มแผนลงทุนหุ้นไทย (SET)"
+        >
+          <span aria-hidden="true">🇹🇭</span>
+          <span>หุ้นไทย <span class="crosslink-long">(SET)</span> ↗</span>
+        </a>
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="สลับธีมสีสว่าง/มืด" title="สลับธีมสว่าง / มืด">
+          <span class="theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-label">โหมดมืด</span>
+        </button>
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Strategy Switcher Bar (3 Strategies) -->
+  <div class="strategy-bar" id="strategySwitcherBar" role="region" aria-label="เลือกกลยุทธ์การลงทุนหุ้นสหรัฐฯ">
+    <div class="container strategy-bar-inner">
+      <span class="strategy-bar-label">เลือกกลยุทธ์หุ้นสหรัฐฯ:</span>
+      <div class="strategy-tabs" role="tablist" aria-label="สลับ 3 กลยุทธ์การลงทุนหุ้นสหรัฐฯ">
+        <button type="button" class="strategy-tab active" data-strategy="medium" role="tab" aria-selected="true">
+          <span class="st-title">1. ระยะกลาง 6 เดือน</span>
+          <span class="st-sub">พอร์ตสมดุล 80/20 (S&amp;P 500)</span>
+        </button>
+        <button type="button" class="strategy-tab" data-strategy="long-term" role="tab" aria-selected="false">
+          <span class="st-title">2. ระยะยาว 3–5 ปี+</span>
+          <span class="st-sub">คุณภาพสูง &amp; คูเมืองธุรกิจ (90/10)</span>
+        </button>
+        <button type="button" class="strategy-tab" data-strategy="hidden-gems" role="tab" aria-selected="false">
+          <span class="st-title">3. หุ้นนอกสายตา</span>
+          <span class="st-sub">US Hidden Gems &amp; ตรวจกับดัก 6 ด้าน</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading / Error Banner -->
+  <div id="loadError" class="container load-error hidden" role="alert"></div>
+
+  <main id="top">
+    <!-- ==================== STRATEGY 1: MEDIUM-TERM 6M (BALANCED 80/20) ==================== -->
+    <div id="strategyViewMedium" class="strategy-view">
+      <!-- 1. Hero & Interactive Budget Calculator -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="badge-row">
+                <span class="pill pill-accent" id="heroDateBadge">ข้อมูล ณ 17 ธ.ค. 2569</span>
+                <span class="pill pill-outline" id="heroHorizonBadge">กรอบลงทุน 6 เดือน</span>
+                <span class="pill pill-emerald" id="heroStrategyBadge">หุ้นหลัก 80% + เงินสด T-Bill 20%</span>
+              </div>
+
+              <h1 class="hero-title" id="planTitle">แผนการลงทุนหุ้นสหรัฐอเมริการะยะกลาง 6 เดือน (ธ.ค. 2569 – มิ.ย. 2570)</h1>
+              <p class="hero-subtitle" id="planSubtitle">กำลังโหลดข้อมูลแผนการลงทุนหุ้นสหรัฐฯ...</p>
+
+              <!-- S&P 500 & US Macro Snapshot Strip -->
+              <div class="set-strip" id="sp500Strip" aria-label="สถานะดัชนีตลาดสหรัฐฯ">
+                <div class="set-strip-item">
+                  <span class="strip-label">ดัชนี S&amp;P 500</span>
+                  <strong class="strip-value num" id="spClose">—</strong>
+                  <span class="strip-sub num" id="sp6mRet">—</span>
+                </div>
+                <div class="set-strip-divider"></div>
+                <div class="set-strip-item">
+                  <span class="strip-label">Nasdaq-100 &amp; US 10Y</span>
+                  <strong class="strip-value num" id="usBenchYield">—</strong>
+                  <span class="strip-sub num" id="usFedRange">—</span>
+                </div>
+                <div class="set-strip-divider"></div>
+                <div class="set-strip-item">
+                  <span class="strip-label">เทคนิค S&amp;P 500</span>
+                  <strong class="strip-value num" id="spRsi">—</strong>
+                  <span class="strip-sub num" id="spLevels">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Budget Calculator ($ USD) -->
+            <div class="calc-card" aria-label="เครื่องคำนวณงบลงทุนจำลองสกุลเงินดอลลาร์สหรัฐ">
+              <div class="calc-header">
+                <div>
+                  <h2 class="calc-title">เครื่องคำนวณงบลงทุนจำลอง ($ USD)</h2>
+                  <p class="calc-desc">ปรับวงเงินดอลลาร์เพื่อคำนวณงบต่อหุ้น แผนทยอยซื้อ 3 ไม้ และความเสี่ยงแบบ Real-time</p>
+                </div>
+                <span class="calc-badge">คำนวณสด</span>
+              </div>
+
+              <div class="calc-input-wrap">
+                <label for="budgetInput" class="calc-label">งบลงทุนรวม (ดอลลาร์สหรัฐ)</label>
+                <div class="input-group">
+                  <span class="input-prefix">$</span>
+                  <input
+                    type="number"
+                    id="budgetInput"
+                    class="calc-input num"
+                    value="100000"
+                    min="5000"
+                    max="100000000"
+                    step="5000"
+                    inputmode="numeric"
+                  />
+                  <span class="input-suffix">USD</span>
+                </div>
+              </div>
+
+              <div class="preset-row" role="group" aria-label="ปุ่มลัดเลือกงบลงทุนดอลลาร์">
+                <button type="button" class="preset-btn" data-budget="10000">$10k</button>
+                <button type="button" class="preset-btn" data-budget="50000">$50k</button>
+                <button type="button" class="preset-btn active" data-budget="100000">$100k</button>
+                <button type="button" class="preset-btn" data-budget="300000">$300k</button>
+                <button type="button" class="preset-btn" data-budget="1000000">$1M</button>
+              </div>
+
+              <div class="calc-summary-grid">
+                <div class="calc-stat">
+                  <span class="calc-stat-label">ส่วนหุ้นหลัก 6 ตัว (80%)</span>
+                  <strong class="calc-stat-val num" id="calcEquityUsd">$80,000</strong>
+                </div>
+                <div class="calc-stat">
+                  <span class="calc-stat-label">เงินสดสำรอง T-Bill (20%)</span>
+                  <strong class="calc-stat-val num" id="calcCashUsd">$20,000</strong>
+                </div>
+                <div class="calc-stat">
+                  <span class="calc-stat-label">กระแสเงินสด/ปี (ปันผล+T-Bill)</span>
+                  <strong class="calc-stat-val num text-emerald" id="calcIncomeUsd">$2,120</strong>
+                </div>
+                <div class="calc-stat">
+                  <span class="calc-stat-label">งบเสี่ยง SL พร้อมกันทุกตัว</span>
+                  <strong class="calc-stat-val num text-rose" id="calcRiskUsd">-$6,280</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. KPI Summary Cards -->
+      <section class="section" id="overview">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">สรุปภาพรวมผู้บริหาร</span>
+              <h2 class="section-title">ตัวชี้วัดหลักของพอร์ตสหรัฐฯ (KPI Summary)</h2>
+            </div>
+            <p class="section-note" id="weightedScoreNote">คะแนนพื้นฐานถ่วงน้ำหนักพอร์ต: —</p>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Charts Section -->
+      <section class="section section-alt" id="charts">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">การวิเคราะห์เชิงภาพ</span>
+              <h2 class="section-title">กราฟวิเคราะห์ผลตอบแทน สัดส่วนพอร์ต และกรอบราคา ($ USD)</h2>
+            </div>
+            <p class="section-note">ข้อมูลราคาปิดจริง 126 วันทำการ (22 มิ.ย. – 17 ธ.ค. 2569) จาก Yahoo Finance &amp; งบการเงิน SEC</p>
+          </div>
+
+          <!-- Equity Curve Full Width -->
+          <div class="card chart-card mb-20">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">เส้นผลตอบแทนสะสมย้อนหลัง 6 เดือน (Equity Curve · Base = 100)</h3>
+                <p class="card-sub">เปรียบเทียบพอร์ตหลัก 6 หุ้นสหรัฐฯ (80%) + เงินสด T-Bill (20%) เทียบกับดัชนี S&amp;P 500</p>
+              </div>
+              <div class="chart-badges" id="equityLegendBadges"></div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="equityCurveChart" aria-label="กราฟเส้น Equity Curve ย้อนหลัง 6 เดือน เทียบ S&P 500"></canvas>
+            </div>
+          </div>
+
+          <!-- Allocation + Sector Side by Side -->
+          <div class="charts-two-col mb-20">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">สัดส่วนพอร์ตลงทุน (6 หุ้นหลัก 80% + T-Bill 20%)</h3>
+                  <p class="card-sub">จำกัดน้ำหนักรายตัวไม่เกิน 16% พร้อมแสดงวงเงินดอลลาร์ตามงบที่เลือก</p>
+                </div>
+              </div>
+              <div class="chart-box chart-box-md">
+                <canvas id="allocationChart" aria-label="กราฟโดนัทสัดส่วนพอร์ตสหรัฐฯ"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">สัดส่วนรายกลุ่มอุตสาหกรรม (Sector Exposure)</h3>
+                  <p class="card-sub">กระจาย 5 กลุ่มหลัก (การเงิน/ชำระเงิน, เทคโนโลยี/สื่อสาร, สุขภาพ, พลังงาน, เงินสด T-Bill)</p>
+                </div>
+              </div>
+              <div class="chart-box chart-box-md">
+                <canvas id="sectorChart" aria-label="กราฟสัดส่วนกลุ่มอุตสาหกรรม"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Range & Risk:Reward Comparison -->
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">เปรียบเทียบกรอบราคาและเป้าหมายของหุ้นหลัก 6 ตัว</h3>
+                <p class="card-sub" id="priceChartSubtitle">แสดงระยะห่าง % จากราคาล่าสุด (0%) ของ Stop Loss, ทุนเฉลี่ย 3 ไม้, เป้า TP1, เป้า TP2 และเป้านักวิเคราะห์ (ชี้เพื่อดูราคาดอลลาร์จริง)</p>
+              </div>
+              <div class="segmented-control" role="tablist" aria-label="สลับมุมมองกราฟกรอบราคา">
+                <button type="button" class="seg-btn active" data-mode="pct" role="tab" aria-selected="true">% เทียบราคาล่าสุด</button>
+                <button type="button" class="seg-btn" data-mode="rr" role="tab" aria-selected="false">อัตราส่วน R:R</button>
+              </div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="priceLevelsChart" aria-label="กราฟเปรียบเทียบกรอบราคาหุ้นหลัก 6 ตัว"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.5 Interactive Stock Price Charts -->
+      <section class="section" id="stock-prices">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">กราฟราคาหุ้นแบบโต้ตอบ · 126 วันทำการ</span>
+              <h2 class="section-title">กราฟราคาหุ้นรายตัวและเปรียบเทียบพอร์ตหลัก (Interactive Price Explorer)</h2>
+            </div>
+            <p class="section-note">ข้อมูลราคาปิดจริง 126 วันทำการครบทั้ง 10 หุ้นสหรัฐฯ พร้อมเส้นแผนลงทุนและเส้นค่าเฉลี่ย EMA</p>
+          </div>
+
+          <div class="card price-explorer-card mb-24" id="priceExplorerCard">
+            <div class="explorer-top-bar">
+              <div>
+                <h3 class="card-title">กราฟราคาหุ้นขนาดใหญ่แบบโต้ตอบได้ ($ USD)</h3>
+                <p class="card-sub">เลือกดูหุ้นรายตัว (พอร์ตหลัก 6 / จับตา 2 / คัดออก 2) หรือเปรียบเทียบพอร์ตหลัก 6 ตัวเทียบดัชนี S&amp;P 500</p>
+              </div>
+              <div class="segmented-control timeframe-control" role="tablist" aria-label="เลือกช่วงเวลาของกราฟราคา">
+                <button type="button" class="seg-btn" data-timeframe="1M" role="tab" aria-selected="false">1M (~21 วัน)</button>
+                <button type="button" class="seg-btn" data-timeframe="3M" role="tab" aria-selected="false">3M (~63 วัน)</button>
+                <button type="button" class="seg-btn active" data-timeframe="6M" role="tab" aria-selected="true">6M (126 วัน)</button>
+              </div>
+            </div>
+
+            <div class="explorer-selector-wrap" id="explorerStockSelector" role="group" aria-label="เลือกหุ้นหรือโหมดเปรียบเทียบ"></div>
+
+            <div class="explorer-controls-row" id="explorerToggleRow">
+              <div class="toggle-group">
+                <span class="toggle-group-label">เส้นอ้างอิงบนกราฟ:</span>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="togglePlanLines" checked />
+                  <span>แผนลงทุน (TP2 · TP1 · ทุนเฉลี่ย · SL)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="toggleConsensusLine" checked />
+                  <span>เป้านักวิเคราะห์ (Consensus)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="toggleEmaLines" />
+                  <span>เส้นเทคนิค EMA (20 · 50 · 200)</span>
+                </label>
+              </div>
+              <div class="explorer-ref-legend" id="explorerRefLegend"></div>
+            </div>
+
+            <div class="explorer-summary-bar" id="explorerSummaryBar"></div>
+
+            <div class="chart-box chart-box-xl">
+              <canvas id="stockExplorerChart" aria-label="กราฟราคาหุ้นขนาดใหญ่แบบโต้ตอบได้"></canvas>
+            </div>
+          </div>
+
+          <div class="tranche-section-head">
+            <h3 class="sub-heading">ภาพรวมกราฟราคา 6 เดือน — พอร์ตหลัก 6 หุ้น (Core 6 Mini Charts)</h3>
+            <p class="sub-hint">แสดงเส้นราคาปิด 126 วัน พร้อมเส้นประจุดตัดขาดทุน SL (แดง) และทุนเฉลี่ย 3 ไม้ (ส้ม) · คลิกการ์ดเพื่อเปิดดูบนกราฟใหญ่ด้านบน</p>
+          </div>
+          <div class="mini-charts-grid" id="coreMiniChartsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. Core Portfolio 6 Stocks Table + Tranche Breakdown -->
+      <section class="section section-alt" id="core-portfolio">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">จัดสรรพอร์ตหลัก · หุ้น 80% + เงินสด T-Bill 20%</span>
+              <h2 class="section-title">พอร์ตหลัก 6 หุ้นสหรัฐฯ + แผนเข้าซื้อ 3 ไม้และจุดตัดขาดทุน</h2>
+            </div>
+            <div class="sort-controls">
+              <label for="sortSelect" class="sort-label">เรียงตาม:</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="weight_pct">น้ำหนักพอร์ต (มาก → น้อย)</option>
+                <option value="fundamental_score_100">คะแนนพื้นฐาน (มาก → น้อย)</option>
+                <option value="regular_dividend_yield_pct">ปันผลปกติ (มาก → น้อย)</option>
+                <option value="expected_1y_total_return_pct">ผลตอบแทนคาดหวัง 12M (มาก → น้อย)</option>
+                <option value="rr_tp2">ความคุ้มค่า R:R TP2 (มาก → น้อย)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- US Dividend Tax & FX Notice Callout -->
+          <div class="notice-tax-fx mb-20" id="usTaxFxBanner">
+            <span class="notice-icon" aria-hidden="true">ℹ️</span>
+            <div>
+              <strong>หมายเหตุสำหรับนักลงทุนไทย (ภาษีปันผลสหรัฐฯ &amp; อัตราแลกเปลี่ยน):</strong>
+              ตัวเลข Dividend Yield ที่แสดงเป็นอัตราก่อนหักภาษี (Gross Yield) โดยเงินปันผลหุ้นสหรัฐฯ จะถูกหักภาษี ณ ที่จ่าย <strong>15%</strong> เมื่อยื่นแบบฟอร์ม <strong>W-8BEN</strong> (ใช้สิทธิอนุสัญญาภาษีซ้อนไทย–สหรัฐฯ) หรือ <strong>30%</strong> หากไม่ยื่น · ทุกตัวเลขบนหน้าเว็บเป็นสกุลเงินดอลลาร์สหรัฐ (<strong>$ USD</strong>) ควรคำนึงถึงความผันผวนของอัตราแลกเปลี่ยน <strong>USD/THB</strong> ควบคู่ด้วย
+            </div>
+          </div>
+
+          <!-- Main Responsive Table -->
+          <div class="card table-card mb-20">
+            <div class="table-wrap">
+              <table class="data-table" id="coreTable">
+                <thead>
+                  <tr>
+                    <th>หุ้น / ธีมลงทุน</th>
+                    <th class="num-col">น้ำหนัก &amp; งบ ($ USD)</th>
+                    <th class="num-col">คะแนนพื้นฐาน</th>
+                    <th class="num-col">ราคาล่าสุด / แนวโน้ม</th>
+                    <th class="num-col" title="Trailing P/E, Forward P/E และ P/BV">P/E · Fwd · P/BV</th>
+                    <th class="num-col">ปันผลปกติ &amp; รอบ XD</th>
+                    <th>แผนเข้าซื้อ 3 ไม้ ($/ไม้)</th>
+                    <th class="num-col">SL / TP1 / TP2</th>
+                    <th class="num-col">R:R (TP2)</th>
+                    <th class="action-col">รายละเอียด</th>
+                  </tr>
+                </thead>
+                <tbody id="coreTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tranche Breakdown Cards -->
+          <div class="tranche-section-head">
+            <h3 class="sub-heading">สรุปแผนทยอยซื้อ 3 ไม้รายตัว (อัปเดตตามงบลงทุน <span id="trancheBudgetEcho" class="num">$100,000</span>)</h3>
+            <p class="sub-hint">คลิก "ดูแผนละเอียด &amp; กราฟ 6 เดือน" บนหุ้นใดก็ได้เพื่อเปิดหน้าต่างวิเคราะห์เชิงลึก (Detail Drawer)</p>
+          </div>
+          <div class="stock-cards-grid" id="coreCardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4.5 WACC, ROI & Key Indicators (Fundamental + Technical) -->
+      <section class="section" id="wacc-indicators">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">ประสิทธิภาพการใช้ทุน · ผลตอบแทนคาดหวัง · ตัวชี้วัดสำคัญ</span>
+              <h2 class="section-title">ต้นทุนทุน (WACC / Ke), ROI และตัวชี้วัดสำคัญครบ 10 หุ้น</h2>
+            </div>
+            <p class="section-note" id="waccAsOfNote">คำนวณจากงบการเงิน TTM จริง, US 10Y Treasury (Rf 4.97%) และ Damodaran US ERP (4.62%)</p>
+          </div>
+
+          <div class="assumptions-strip mb-20" id="waccAssumptionsStrip" aria-label="สมมติฐานการคำนวณ WACC และ CAPM"></div>
+          <div class="wacc-kpi-grid mb-24" id="waccKpiGrid"></div>
+
+          <!-- 2 Comparison Charts -->
+          <div class="charts-two-col mb-24">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">ROIC เทียบ WACC (และ Bank ROE เทียบ Ke) + ส่วนต่างสร้างมูลค่า</h3>
+                  <p class="card-sub">วัดความสามารถสร้างผลตอบแทนเหนือต้นทุนทุน (JPM เป็นธนาคาร ใช้โมเดล ROE − Ke แทน WACC/ROIC)</p>
+                </div>
+                <div class="segmented-control wacc-scope-control" role="tablist" aria-label="เลือกขอบเขตหุ้นในกราฟ WACC">
+                  <button type="button" class="seg-btn active" data-wacc-scope="core6" role="tab" aria-selected="true">พอร์ตหลัก 6 ตัว</button>
+                  <button type="button" class="seg-btn" data-wacc-scope="all10" role="tab" aria-selected="false">ครบ 10 หุ้น</button>
+                </div>
+              </div>
+              <div class="chart-box chart-box-lg">
+                <canvas id="waccSpreadChart" aria-label="กราฟเปรียบเทียบ ROIC vs WACC และ Bank ROE vs Ke"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Expected ROI จากแผนลงทุน (+ ปันผลปกติ)</h3>
+                  <p class="card-sub">เปรียบเทียบผลตอบแทนคาดหวังที่ TP1, TP2 (เทียบทุนเฉลี่ย 3 ไม้) และผลตอบแทนรวม 12 เดือน (Consensus)</p>
+                </div>
+                <div class="segmented-control wacc-scope-control" role="tablist" aria-label="เลือกขอบเขตหุ้นในกราฟ ROI">
+                  <button type="button" class="seg-btn active" data-wacc-scope="core6" role="tab" aria-selected="true">พอร์ตหลัก 6 ตัว</button>
+                  <button type="button" class="seg-btn" data-wacc-scope="all10" role="tab" aria-selected="false">ครบ 10 หุ้น</button>
+                </div>
+              </div>
+              <div class="chart-box chart-box-lg">
+                <canvas id="roiPlanChart" aria-label="กราฟเปรียบเทียบ Expected ROI ที่ TP1, TP2 และ Consensus 1Y"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10-Stock Key Indicators 3-Tab Table -->
+          <div class="card table-card">
+            <div class="ind-table-toolbar">
+              <div>
+                <h3 class="card-title">ตารางตัวชี้วัดสำคัญครบทั้ง 10 หุ้น (คลิกแถวเพื่อเปิด Detail Drawer)</h3>
+                <p class="card-sub">ครอบคลุมหุ้นหลัก 6 ตัว, จับตา 2 ตัว และคัดออก 2 ตัว · JPM แสดงป้าย <strong>Bank Model</strong></p>
+              </div>
+              <div class="segmented-control ind-tabs-control" role="tablist" aria-label="สลับมุมมองตารางตัวชี้วัด">
+                <button type="button" class="seg-btn active" data-ind-tab="wacc_roi" role="tab" aria-selected="true">WACC / Ke &amp; ROI</button>
+                <button type="button" class="seg-btn" data-ind-tab="fundamental" role="tab" aria-selected="false">ตัวชี้วัดพื้นฐาน</button>
+                <button type="button" class="seg-btn" data-ind-tab="technical" role="tab" aria-selected="false">ตัวชี้วัดเทคนิค</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="indicatorsTable">
+                <thead id="indicatorsTableHead"></thead>
+                <tbody id="indicatorsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="ind-table-footnote" id="indicatorsFootnote"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.8 FY2027E Financial Projection (Bull / Base / Bear) -->
+      <section class="section section-alt" id="projections">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">การวิเคราะห์ 3 สถานการณ์ปี 2570 · ดี 25% / ปานกลาง 50% / แย่ 25%</span>
+              <h2 class="section-title">ประมาณการทางการเงินปี 2570 (Financial Projection: ดี / ปานกลาง / แย่)</h2>
+            </div>
+            <p class="section-note">ประมาณการรายได้ กำไรสุทธิ EPS ปันผลปกติ ราคาเป้าหมาย และ Expected ROI ปี 2570 ของหุ้นแนะนำครบทั้ง 8 ตัว (พอร์ตหลัก 6 + จับตา 2)</p>
+          </div>
+
+          <div class="scenario-framework-grid mb-20" id="scenarioFrameworkGrid"></div>
+          <div class="wacc-kpi-grid mb-24" id="projectionKpiGrid"></div>
+
+          <!-- Grouped Bar Chart: Expected ROI FY2027E -->
+          <div class="card chart-card mb-24">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">เปรียบเทียบ Expected ROI ปี 2570 (ดี / ปานกลาง / แย่) ของหุ้นแนะนำ 8 ตัว</h3>
+                <p class="card-sub" id="projectionChartSub">แสดงผลตอบแทนคาดหวังรวมปันผลปกติปี 2570 เทียบกับราคาปิด 17 ธ.ค. 2569 (ชี้ที่แท่งเพื่อดูราคาเป้าหมายและปันผล)</p>
+              </div>
+              <div class="segmented-control proj-basis-control" role="tablist" aria-label="เลือกฐานคำนวณ Expected ROI ปี 2570">
+                <button type="button" class="seg-btn active" data-proj-basis="spot" role="tab" aria-selected="true">เทียบราคาปิด 17 ธ.ค. 69</button>
+                <button type="button" class="seg-btn" data-proj-basis="cost" role="tab" aria-selected="false">เทียบทุนเฉลี่ย 3 ไม้</button>
+              </div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="projectionRoiChart" aria-label="กราฟเปรียบเทียบ Expected ROI ปี 2570 แบบ Bull Base Bear"></canvas>
+            </div>
+          </div>
+
+          <!-- Detailed FY2027E Projections for All 8 Recommended Stocks -->
+          <div class="card proj-explorer-card mb-20">
+            <div class="proj-toolbar">
+              <div>
+                <h3 class="card-title">รายละเอียดประมาณการปี 2570 รายหุ้น (ครบ 8 หุ้นแนะนำ)</h3>
+                <p class="card-sub">เปรียบเทียบฐาน TTM &amp; ปีปัจจุบัน (Consensus) → ประมาณการปี 2570 พร้อมตัวขับเคลื่อนสถานการณ์ดี–กลาง–แย่</p>
+              </div>
+              <div class="segmented-control proj-scenario-filter" role="tablist" aria-label="กรองสถานการณ์ประมาณการ">
+                <button type="button" class="seg-btn active" data-proj-scenario="all" role="tab" aria-selected="true">ทั้งหมด</button>
+                <button type="button" class="seg-btn" data-proj-scenario="bull" role="tab" aria-selected="false">ดี (Bull)</button>
+                <button type="button" class="seg-btn" data-proj-scenario="base" role="tab" aria-selected="false">ปานกลาง (Base)</button>
+                <button type="button" class="seg-btn" data-proj-scenario="bear" role="tab" aria-selected="false">แย่ (Bear)</button>
+              </div>
+            </div>
+            <div class="proj-stock-pills" id="projStockPills" role="group" aria-label="เลือกดูหุ้นในส่วนประมาณการ"></div>
+          </div>
+
+          <div class="proj-cards-stack" id="projectionCardsStack"></div>
+          <div class="card proj-conventions-card" id="projConventionsCard"></div>
+        </div>
+      </section>
+
+      <!-- 5. Watchlist & Excluded Stocks -->
+      <section class="section" id="watchlist">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">ผลการคัดกรองหุ้น</span>
+              <h2 class="section-title">หุ้นจับตา (Watchlist) และหุ้นที่คัดออกจากพอร์ตหลัก</h2>
+            </div>
+            <p class="section-note">คัดกรองจาก 10 หุ้นสหรัฐฯ ชั้นนำเหลือ 6 หุ้นหลัก เพื่อคุม Beta พอร์ตต่ำ (0.44), ลดความเสี่ยงกระจุกตัวกลุ่ม AI และหลีกเลี่ยงมูลค่าตึงตัว</p>
+          </div>
+
+          <div class="watch-excl-grid">
+            <div>
+              <div class="group-label group-label-blue">
+                <span>👀 หุ้นจับตา (Watchlist) — รอจังหวะดึงเข้าพอร์ต (2 หุ้น: NVDA, ETN)</span>
+              </div>
+              <div class="compare-stack" id="watchlistGrid"></div>
+            </div>
+
+            <div>
+              <div class="group-label group-label-rose">
+                <span>🚫 คัดออกจากพอร์ตหลัก (Excluded) — 2 หุ้น: COST, AMZN</span>
+              </div>
+              <div class="compare-stack" id="excludedGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Dynamic Cash Policy, Risk Rules, PM Warnings & 6-Month Roadmap -->
+      <section class="section section-alt" id="risk-roadmap">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">วินัยการบริหารความเสี่ยงและการปฏิบัติการ</span>
+              <h2 class="section-title">นโยบายเงินสดไดนามิก กฎบริหารความเสี่ยง ข้อควรระวัง และแผน 6 เดือน</h2>
+            </div>
+          </div>
+
+          <div class="two-col-asymmetric mb-24">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">นโยบายเงินสดแบบไดนามิกตามระดับดัชนี S&amp;P 500</h3>
+                  <p class="card-sub">ปรับสัดส่วนเงินสดใน T-Bill 10% – 40% อัตโนมัติตามสภาวะตลาดและ US 10Y Yield</p>
+                </div>
+              </div>
+              <div class="cash-policy-list" id="cashPolicyList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">กฎเหล็กบริหารความเสี่ยง 6 ข้อ</h3>
+                  <p class="card-sub">กรอบวินัยควบคุม Max Drawdown พอร์ตไม่เกิน -12%</p>
+                </div>
+              </div>
+              <ol class="risk-rules-list" id="riskRulesList"></ol>
+            </div>
+          </div>
+
+          <!-- PM Critical Warnings (5 items from pm_critical_warnings_th) -->
+          <div class="card mb-24">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">⚠️ ข้อควรระวังสำคัญจากผู้จัดการพอร์ต (5 ประเด็นหลัก)</h3>
+                <p class="card-sub">ประเด็นเฉพาะตัวของหุ้นในพอร์ต ดอกเบี้ย Fed ภาษีปันผล W-8BEN และความเสี่ยงอัตราแลกเปลี่ยน USD/THB</p>
+              </div>
+            </div>
+            <ul class="pm-warnings-list" id="pmWarningsList"></ul>
+          </div>
+
+          <!-- 6-Month Action Timeline -->
+          <div class="card mb-24">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">แผนปฏิบัติการ 6 เดือน (ธ.ค. 2569 – มิ.ย. 2570)</h3>
+                <p class="card-sub">ไทม์ไลน์ทยอยสะสม รับปันผลรายไตรมาส และทบทวนพอร์ตตามรอบงบสหรัฐฯ</p>
+              </div>
+            </div>
+            <div class="timeline-grid" id="roadmapGrid"></div>
+          </div>
+
+          <!-- US Dividend Schedule Strip -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ปฏิทินคาดการณ์รอบขึ้นเครื่องหมาย XD (ม.ค. – มิ.ย. 2570)</h3>
+                <p class="card-sub">หุ้นสหรัฐฯ จ่ายปันผลรายไตรมาส (4 ครั้ง/ปี) · อิงประวัติรอบ XD ปี 2569 และหักภาษี ณ ที่จ่าย 15% เมื่อยื่น W-8BEN</p>
+              </div>
+            </div>
+            <div class="xd-calendar-grid" id="xdCalendarGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Macro Backdrop, Glossary & Sources -->
+      <section class="section" id="macro-sources">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">ภาพรวมเศรษฐกิจมหภาคและแหล่งอ้างอิง</span>
+              <h2 class="section-title">ภาพรวมเศรษฐกิจสหรัฐฯ อภิธานคำศัพท์ และแหล่งข้อมูลอ้างอิง</h2>
+            </div>
+          </div>
+
+          <div class="macro-grid mb-20" id="macroGrid"></div>
+
+          <div class="card mb-24">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ความเสี่ยงมหภาคสำคัญของสหรัฐฯ ที่ต้องติดตาม (4 ประเด็นหลัก)</h3>
+              </div>
+            </div>
+            <ul class="macro-risks-list" id="macroRisksList"></ul>
+          </div>
+
+          <div class="card mb-24">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">อภิธานคำศัพท์การลงทุน (Glossary)</h3>
+                <p class="card-sub">อธิบายคำศัพท์เทคนิค ภาษีปันผลสหรัฐฯ และตัวชี้วัดประเมินมูลค่าที่ใช้ในแผนฉบับนี้</p>
+              </div>
+            </div>
+            <div class="glossary-grid" id="glossaryGrid"></div>
+          </div>
+
+          <div class="two-col-asymmetric">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">แหล่งอ้างอิงข้อมูลจริง (Primary Sources)</h3>
+                  <p class="card-sub">ลิงก์ตรงไปยังแหล่งข้อมูลที่ใช้จัดทำแผนลงทุนสหรัฐฯ</p>
+                </div>
+              </div>
+              <ul class="sources-list" id="sourcesList"></ul>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">ทีมจัดทำแผนลงทุน</h3>
+                  <p class="card-sub">โครงสร้างการทำงานแบบ Multi-Agent Investment Team</p>
+                </div>
+              </div>
+              <ul class="team-list" id="teamList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /#strategyViewMedium -->
+
+    <!-- ==================== STRATEGY 2: LONG-TERM 3–5Y+ (QUALITY VALUE & MOAT) ==================== -->
+    <div id="strategyViewLongTerm" class="strategy-view hidden">
+      <section class="hero-section hero-longterm" id="lt-hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="badge-row">
+                <span class="pill pill-accent" id="ltDateBadge">ข้อมูล ณ 17 ธ.ค. 2569</span>
+                <span class="pill pill-outline">กรอบลงทุนระยะยาว 3–5 ปี+</span>
+                <span class="pill pill-emerald">พอร์ตหลัก 6 หุ้น 90% + เงินสด T-Bill 10%</span>
+              </div>
+              <h1 class="hero-title">แผนลงทุนหุ้นสหรัฐฯ ระยะยาว 3–5 ปี+ (คุณภาพสูง &amp; คูเมืองธุรกิจ)</h1>
+              <p class="hero-subtitle" id="ltHeroSubtitle">กำลังโหลดข้อมูลแผนลงทุนระยะยาว...</p>
+              <div class="set-strip" id="ltHeroStrip"></div>
+            </div>
+
+            <div class="calc-card" aria-label="เครื่องคำนวณงบลงทุนระยะยาวสกุลเงินดอลลาร์">
+              <div class="calc-header">
+                <div>
+                  <h2 class="calc-title">เครื่องคำนวณงบลงทุนระยะยาว ($ USD)</h2>
+                  <p class="calc-desc">คำนวณเงินดอลลาร์ต่อหุ้น (Top 6 Core 90% + T-Bill 10%) และกระแสเงินสดต่อปีแบบ Real-time</p>
+                </div>
+                <span class="calc-badge">คำนวณระยะยาว</span>
+              </div>
+              <div class="calc-input-wrap">
+                <label for="ltBudgetInput" class="calc-label">งบลงทุนรวม (ดอลลาร์สหรัฐ)</label>
+                <div class="input-group">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="ltBudgetInput" class="calc-input num" value="100000" min="5000" max="100000000" step="5000" inputmode="numeric" />
+                  <span class="input-suffix">USD</span>
+                </div>
+              </div>
+              <div class="preset-row" id="ltBudgetPresets">
+                <button type="button" class="preset-btn" data-lt-budget="10000">$10k</button>
+                <button type="button" class="preset-btn" data-lt-budget="50000">$50k</button>
+                <button type="button" class="preset-btn active" data-lt-budget="100000">$100k</button>
+                <button type="button" class="preset-btn" data-lt-budget="300000">$300k</button>
+                <button type="button" class="preset-btn" data-lt-budget="1000000">$1M</button>
+              </div>
+              <div class="calc-summary-grid" id="ltCalcSummary"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LT KPI Summary -->
+      <section class="section" id="lt-kpi">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">ตัวชี้วัดพอร์ตลงทุนระยะยาว</span>
+              <h2 class="section-title">ตัวชี้วัดหลักพอร์ตระยะยาว (ROIC, WACC, ส่วนเผื่อความปลอดภัย MOS &amp; 3Y CAGR)</h2>
+            </div>
+            <p class="section-note" id="ltWaccMetaNote"></p>
+          </div>
+          <div class="kpi-grid mb-24" id="ltKpiGrid"></div>
+
+          <div class="charts-two-col">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">สัดส่วนพอร์ตระยะยาว (Top 6 Core 90% + T-Bill 10%)</h3>
+                  <p class="card-sub">กระจายครบ 6 อุตสาหกรรมแกนหลักของสหรัฐฯ · สำรอง T-Bill 10% รอรับเพิ่มใน Buy Zone</p>
+                </div>
+              </div>
+              <div class="chart-box chart-box-md">
+                <canvas id="ltAllocationChart" aria-label="กราฟสัดส่วนพอร์ตระยะยาวสหรัฐฯ"></canvas>
+              </div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">ส่วนเผื่อความปลอดภัย (MOS %) &amp; Upside สู่มูลค่าพื้นฐาน (ครบ 10 หุ้น)</h3>
+                  <p class="card-sub">เปรียบเทียบ Margin of Safety และ Upside ของหุ้น Core 6 และ Watchlist 4</p>
+                </div>
+              </div>
+              <div class="chart-box chart-box-md">
+                <canvas id="ltMosChart" aria-label="กราฟ Margin of Safety ของ 10 หุ้นระยะยาวสหรัฐฯ"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LT Interactive Stock Price Charts -->
+      <section class="section section-alt" id="lt-prices">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">กราฟราคาหุ้นแบบโต้ตอบ · 126 วันทำการ</span>
+              <h2 class="section-title">กราฟราคาหุ้นระยะยาว (โซนซื้อ Buy Zone · มูลค่าพื้นฐาน · EMA20/50/200)</h2>
+            </div>
+          </div>
+          <div class="card price-explorer-card mb-24" id="ltPriceExplorerCard">
+            <div class="explorer-top-bar">
+              <div>
+                <h3 class="card-title">กราฟราคาหุ้นขนาดใหญ่ครบ 10 บริษัทสหรัฐฯ ($ USD)</h3>
+                <p class="card-sub">เลือกดูราคาปิด 126 วัน พร้อมเส้นกรอบ Buy Zone, Base Fair Value และเส้นค่าเฉลี่ย EMA20/50/200</p>
+              </div>
+              <div class="segmented-control lt-tf-control" role="tablist">
+                <button type="button" class="seg-btn" data-lt-tf="1M" role="tab" aria-selected="false">1M (~21 วัน)</button>
+                <button type="button" class="seg-btn" data-lt-tf="3M" role="tab" aria-selected="false">3M (~63 วัน)</button>
+                <button type="button" class="seg-btn active" data-lt-tf="6M" role="tab" aria-selected="true">6M (126 วัน)</button>
+              </div>
+            </div>
+            <div class="explorer-selector-wrap" id="ltStockSelector"></div>
+            <div class="explorer-controls-row">
+              <div class="toggle-group">
+                <span class="toggle-group-label">เส้นอ้างอิงบนกราฟ:</span>
+                <label class="toggle-chip"><input type="checkbox" id="ltToggleValLines" checked /><span>โซนซื้อ Buy Zone &amp; มูลค่าพื้นฐาน (Base FV)</span></label>
+                <label class="toggle-chip"><input type="checkbox" id="ltToggleEmaLines" /><span>เส้นเทคนิค EMA (20 · 50 · 200)</span></label>
+              </div>
+              <div class="explorer-ref-legend" id="ltRefLegend"></div>
+            </div>
+            <div class="explorer-summary-bar" id="ltExplorerSummary"></div>
+            <div class="chart-box chart-box-xl">
+              <canvas id="ltExplorerChart" aria-label="กราฟราคาหุ้นระยะยาวแบบโต้ตอบได้"></canvas>
+            </div>
+          </div>
+          <div class="tranche-section-head">
+            <h3 class="sub-heading">ภาพรวมกราฟราคา 6 เดือน — พอร์ตหลัก 6 บริษัทระยะยาว (Top 6 Core)</h3>
+            <p class="sub-hint">แสดงราคาปิด 126 วัน พร้อมเส้นกรอบ Buy Zone บน–ล่าง · คลิกการ์ดเพื่อเปิดดูบนกราฟใหญ่ด้านบน</p>
+          </div>
+          <div class="mini-charts-grid" id="ltMiniChartsGrid"></div>
+        </div>
+      </section>
+
+      <!-- LT Economic Moat, Intrinsic Valuation & Indicators -->
+      <section class="section" id="lt-moat">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">คูเมืองธุรกิจ · มูลค่าแท้จริง · ตัวชี้วัดสำคัญ</span>
+              <h2 class="section-title">คูเมืองธุรกิจ มูลค่าแท้จริง (DCF / DDM) และตัวชี้วัดครบ 10 บริษัท</h2>
+            </div>
+          </div>
+
+          <div class="stock-cards-grid mb-24" id="ltCoreCardsGrid"></div>
+
+          <div class="card table-card mb-24">
+            <div class="ind-table-toolbar">
+              <div>
+                <h3 class="card-title">ตารางเปรียบเทียบครบทั้ง 10 บริษัท (คลิกแถวเพื่อเปิด Detail Drawer)</h3>
+                <p class="card-sub">JPM ใช้โมเดลสถาบันการเงิน <strong>Bank Model (ROE − Ke)</strong> ไม่คำนวณ WACC/ROIC</p>
+              </div>
+              <div class="segmented-control lt-ind-tabs" role="tablist">
+                <button type="button" class="seg-btn active" data-lt-tab="moat_val" role="tab" aria-selected="true">คูเมือง, มูลค่า &amp; WACC/Ke</button>
+                <button type="button" class="seg-btn" data-lt-tab="fundamental" role="tab" aria-selected="false">ตัวชี้วัดพื้นฐาน</button>
+                <button type="button" class="seg-btn" data-lt-tab="technical" role="tab" aria-selected="false">ตัวชี้วัดเทคนิค</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="ltIndicatorsTable">
+                <thead id="ltIndicatorsHead"></thead>
+                <tbody id="ltIndicatorsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="group-label group-label-blue"><span>👀 หุ้นจับตาระยะยาว (Watchlist 4 บริษัท: SPGI, V, HD, PG) — รอจังหวะย่อเข้าโซนซื้อ</span></div>
+          <div class="stock-cards-grid" id="ltWatchlistGrid"></div>
+        </div>
+      </section>
+
+      <!-- LT Financial Projection FY27E & 3–5Y -->
+      <section class="section section-alt" id="lt-projections">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">ประมาณการปี 2570 และกรอบทบต้น 3–5 ปี (ดี / ปานกลาง / แย่)</span>
+              <h2 class="section-title">ประมาณการทางการเงินปี 2570 และกรอบ 3–5 ปี (ครบทั้ง 10 บริษัท)</h2>
+            </div>
+          </div>
+
+          <div class="card chart-card mb-24">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">เปรียบเทียบผลตอบแทนคาดหวัง 3 สถานการณ์ (ดี / ปานกลาง / แย่) ครบ 10 หุ้น</h3>
+                <p class="card-sub" id="ltProjChartSub">เปรียบเทียบ Expected ROI ปี 2570 (1 ปีรวมปันผล) และอัตราเติบโตทบต้น 3 ปี (3Y CAGR)</p>
+              </div>
+              <div class="segmented-control lt-proj-metric" role="tablist">
+                <button type="button" class="seg-btn active" data-lt-metric="1y" role="tab" aria-selected="true">ROI ปี 2570 (1Y)</button>
+                <button type="button" class="seg-btn" data-lt-metric="3y" role="tab" aria-selected="false">3Y CAGR (FY27–29)</button>
+              </div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="ltProjectionChart" aria-label="กราฟเปรียบเทียบ ROI ปี 2570 และ 3Y CAGR ระยะยาว"></canvas>
+            </div>
+          </div>
+
+          <div class="card proj-explorer-card mb-20">
+            <div class="proj-toolbar">
+              <div>
+                <h3 class="card-title">รายละเอียดประมาณการรายปี FY27E–FY30E (ปี 2570–2573)</h3>
+                <p class="card-sub">เลือกดูหุ้นและสลับสถานการณ์ ดี (Bull) / ปานกลาง (Base) / แย่ (Bear)</p>
+              </div>
+              <div class="segmented-control lt-proj-sc" role="tablist">
+                <button type="button" class="seg-btn active" data-lt-sc="all" role="tab" aria-selected="true">สรุป 3 สถานการณ์</button>
+                <button type="button" class="seg-btn" data-lt-sc="bull" role="tab" aria-selected="false">รายปี ดี (Bull)</button>
+                <button type="button" class="seg-btn" data-lt-sc="base" role="tab" aria-selected="false">รายปี ปานกลาง (Base)</button>
+                <button type="button" class="seg-btn" data-lt-sc="bear" role="tab" aria-selected="false">รายปี แย่ (Bear)</button>
+              </div>
+            </div>
+            <div class="proj-stock-pills" id="ltProjStockPills"></div>
+          </div>
+
+          <div class="proj-cards-stack" id="ltProjectionCards"></div>
+        </div>
+      </section>
+    </div><!-- /#strategyViewLongTerm -->
+
+    <!-- ==================== STRATEGY 3: US HIDDEN GEMS & VALUE TRAP AUDIT ==================== -->
+    <div id="strategyViewHiddenGems" class="strategy-view hidden">
+      <section class="hero-section hero-hiddengems" id="hg-hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="badge-row">
+                <span class="pill pill-accent" id="hgDateBadge">ข้อมูล ณ 17 ธ.ค. 2569</span>
+                <span class="pill pill-outline">นอก S&amp;P 100 · ตรวจกับดัก 6 ด้าน</span>
+                <span class="pill pill-emerald">Top 6 ผ่านเกณฑ์ 100% · สัดส่วนแนะนำ 10–20%</span>
+              </div>
+              <h1 class="hero-title">หุ้นนอกสายตาสหรัฐฯ (US Hidden Gems) &amp; ตรวจจับกับดักมูลค่า 6 ด้าน</h1>
+              <p class="hero-subtitle" id="hgHeroSubtitle">คัดกรองหุ้นสหรัฐฯ ขนาดกลาง–เล็กนอก S&amp;P 100 ด้วยการตรวจงบเชิงลึก 6 ด้าน (คุณภาพกำไร, หนี้/การเพิ่มทุน, สภาพคล่อง, ธรรมาภิบาล, ความทนทานธุรกิจ และตัวเร่ง Re-rating) คัดเหลือ 6 หุ้นผ่านเกณฑ์และเตือนคัดออก 2 หุ้นกับดักมูลค่า</p>
+              <div class="liquidity-banner" id="hgLiquidityBanner"></div>
+            </div>
+
+            <div class="calc-card" aria-label="เครื่องคำนวณงบลงทุนหุ้นนอกสายตาสหรัฐฯ">
+              <div class="calc-header">
+                <div>
+                  <h2 class="calc-title">เครื่องคำนวณงบลงทุนหุ้นนอกสายตา ($ USD)</h2>
+                  <p class="calc-desc">คำนวณเงินดอลลาร์ต่อหุ้น (Top 6 100%) และตรวจสัดส่วนเทียบเพดานสภาพคล่อง 5 วันทำการ</p>
+                </div>
+                <span class="calc-badge">ตรวจสภาพคล่อง</span>
+              </div>
+              <div class="calc-input-wrap">
+                <label for="hgBudgetInput" class="calc-label">งบลงทุนส่วน Hidden Gems (ดอลลาร์สหรัฐ)</label>
+                <div class="input-group">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="hgBudgetInput" class="calc-input num" value="100000" min="5000" max="50000000" step="5000" inputmode="numeric" />
+                  <span class="input-suffix">USD</span>
+                </div>
+              </div>
+              <div class="preset-row" id="hgBudgetPresets">
+                <button type="button" class="preset-btn" data-hg-budget="10000">$10k</button>
+                <button type="button" class="preset-btn" data-hg-budget="50000">$50k</button>
+                <button type="button" class="preset-btn active" data-hg-budget="100000">$100k</button>
+                <button type="button" class="preset-btn" data-hg-budget="300000">$300k</button>
+                <button type="button" class="preset-btn" data-hg-budget="1000000">$1M</button>
+              </div>
+              <div class="calc-summary-grid" id="hgCalcSummary"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HG KPI Summary & Allocation -->
+      <section class="section" id="hg-kpi">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">สรุปพอร์ตหุ้นนอกสายตาสหรัฐฯ</span>
+              <h2 class="section-title">ผลตอบแทนคาดหวัง สภาพคล่อง และข้อค้นพบจากการตรวจงบเชิงลึก (Forensic Audit)</h2>
+            </div>
+          </div>
+          <div class="kpi-grid mb-24" id="hgKpiGrid"></div>
+
+          <div class="charts-two-col mb-24">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">สัดส่วนพอร์ต Top 6 Hidden Gems (100% — จำกัดไม่เกิน 20%/ตัว)</h3>
+                  <p class="card-sub">กระจายข้ามอุตสาหกรรม (อุตสาหกรรม, การศึกษา, ผู้บริโภค, ชีวเวชภัณฑ์, เทคโนโลยีการเงิน)</p>
+                </div>
+              </div>
+              <div class="chart-box chart-box-md">
+                <canvas id="hgAllocationChart" aria-label="กราฟสัดส่วนพอร์ต US Hidden Gems"></canvas>
+              </div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">คะแนน Audit (/10) &amp; ROIC เทียบ Blume WACC (ครบ 10 หุ้น)</h3>
+                  <p class="card-sub">เปรียบเทียบคะแนนตรวจจับกับดักและผลตอบแทนต่อเงินลงทุนของทั้ง 10 บริษัท</p>
+                </div>
+              </div>
+              <div class="chart-box chart-box-md">
+                <canvas id="hgAuditChart" aria-label="กราฟเปรียบเทียบ ROIC vs WACC ของ US Hidden Gems 10 ตัว"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ข้อค้นพบสำคัญจากการตรวจงบเชิงลึก (Key Forensic Findings)</h3>
+                <p class="card-sub">เจาะลึกคุณภาพกำไร เงินสดสุทธิ การซื้อหุ้นคืน ความเสี่ยงคดี/สิทธิบัตร และสัญญาณกับดักของ INMD และ UFPI</p>
+              </div>
+            </div>
+            <ul class="macro-risks-list" id="hgForensicList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HG Interactive Stock Price Charts -->
+      <section class="section section-alt" id="hg-prices">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">กราฟราคาหุ้นนอก S&amp;P 100 · 126 วันทำการ</span>
+              <h2 class="section-title">กราฟราคาหุ้นนอกสายตา ครบทั้ง 10 ตัว (1M / 3M / 6M + EMA)</h2>
+            </div>
+          </div>
+          <div class="card price-explorer-card mb-24" id="hgPriceExplorerCard">
+            <div class="explorer-top-bar">
+              <div>
+                <h3 class="card-title">กราฟราคาหุ้นขนาดใหญ่ (Top 6 ผ่านเกณฑ์ / จับตา 2 / คัดออก 2)</h3>
+                <p class="card-sub">สลับช่วงเวลา 1M / 3M / 6M พร้อมเปิด–ปิดเส้น EMA20/50/200 และมูลค่าพื้นฐาน Base ปี 2570</p>
+              </div>
+              <div class="segmented-control hg-tf-control" role="tablist">
+                <button type="button" class="seg-btn" data-hg-tf="1M" role="tab" aria-selected="false">1M (~21 วัน)</button>
+                <button type="button" class="seg-btn" data-hg-tf="3M" role="tab" aria-selected="false">3M (~63 วัน)</button>
+                <button type="button" class="seg-btn active" data-hg-tf="6M" role="tab" aria-selected="true">6M (126 วัน)</button>
+              </div>
+            </div>
+            <div class="explorer-selector-wrap" id="hgStockSelector"></div>
+            <div class="explorer-controls-row">
+              <div class="toggle-group">
+                <span class="toggle-group-label">เส้นอ้างอิงบนกราฟ:</span>
+                <label class="toggle-chip"><input type="checkbox" id="hgToggleFvLine" checked /><span>มูลค่าพื้นฐาน Base ปี 2570</span></label>
+                <label class="toggle-chip"><input type="checkbox" id="hgToggleEmaLines" checked /><span>เส้นเทคนิค EMA (20 · 50 · 200)</span></label>
+              </div>
+              <div class="explorer-ref-legend" id="hgRefLegend"></div>
+            </div>
+            <div class="explorer-summary-bar" id="hgExplorerSummary"></div>
+            <div class="chart-box chart-box-xl">
+              <canvas id="hgExplorerChart" aria-label="กราฟราคาหุ้นนอกสายตาแบบโต้ตอบได้"></canvas>
+            </div>
+          </div>
+          <div class="tranche-section-head">
+            <h3 class="sub-heading">ภาพรวมกราฟราคา 6 เดือน — Top 6 หุ้นนอกสายตาที่ผ่านเกณฑ์ (PASS)</h3>
+            <p class="sub-hint">คลิกการ์ดเพื่อเปิดดูบนกราฟใหญ่ด้านบน</p>
+          </div>
+          <div class="mini-charts-grid" id="hgMiniChartsGrid"></div>
+        </div>
+      </section>
+
+      <!-- HG Value Trap Audit 6 Pillars + Rejected Red Alert Box -->
+      <section class="section" id="hg-audit">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">การตรวจจับกับดักมูลค่า 6 ด้าน</span>
+              <h2 class="section-title">ผลการตรวจจับกับดักมูลค่า 6 ด้าน (ครบ 10 หุ้น + กล่องเตือนคัดออก)</h2>
+            </div>
+          </div>
+
+          <!-- REJECTED VALUE TRAPS RED ALERT BOX (INMD & UFPI) -->
+          <div class="reject-alert-box mb-24" id="hgRejectAlertBox" role="alert"></div>
+
+          <!-- Top 6 Passed Cards -->
+          <div class="group-label group-label-emerald mb-14"><span>✅ Top 6 หุ้นนอกสายตาผ่านเกณฑ์ (PASS) — ผ่านการตรวจกับดัก 6 ด้าน</span></div>
+          <div class="stock-cards-grid mb-24" id="hgPassedCardsGrid"></div>
+
+          <!-- Watchlist 2 Cards -->
+          <div class="group-label group-label-blue"><span>👀 หุ้นจับตานอกสายตา (Watchlist 2 บริษัท: PRGS, AIR)</span></div>
+          <div class="charts-two-col mb-24" id="hgWatchlistGrid"></div>
+
+          <!-- 3-Tab 10-Stock Audit Table -->
+          <div class="card table-card">
+            <div class="ind-table-toolbar">
+              <div>
+                <h3 class="card-title">ตารางผลตรวจกับดัก &amp; ตัวชี้วัดครบทั้ง 10 หุ้น (คลิกแถวเพื่อดูผลตรวจ 6 ด้านใน Drawer)</h3>
+                <p class="card-sub">แสดงคะแนน Audit (/10), สภาพคล่อง ADT 20 วัน ($M), WACC/ROIC, เงินสดสุทธิ % และเทคนิค</p>
+              </div>
+              <div class="segmented-control hg-ind-tabs" role="tablist">
+                <button type="button" class="seg-btn active" data-hg-tab="audit" role="tab" aria-selected="true">Audit, สภาพคล่อง &amp; WACC</button>
+                <button type="button" class="seg-btn" data-hg-tab="fundamental" role="tab" aria-selected="false">พื้นฐาน &amp; ตรวจงบเชิงลึก</button>
+                <button type="button" class="seg-btn" data-hg-tab="technical" role="tab" aria-selected="false">ตัวชี้วัดเทคนิค</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="hgIndicatorsTable">
+                <thead id="hgIndicatorsHead"></thead>
+                <tbody id="hgIndicatorsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HG Financial Projection FY2027E–FY2028E -->
+      <section class="section section-alt" id="hg-projections">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">ประมาณการปี 2570–2571 (ดี / ปานกลาง / แย่)</span>
+              <h2 class="section-title">ประมาณการทางการเงินปี 2570–2571 (8 หุ้น: Top 6 ผ่านเกณฑ์ + จับตา 2)</h2>
+            </div>
+          </div>
+
+          <div class="card chart-card mb-24">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">เปรียบเทียบ Expected ROI 3 สถานการณ์ (ดี / ปานกลาง / แย่) — 8 หุ้นนอกสายตา</h3>
+                <p class="card-sub" id="hgProjChartSub">เปรียบเทียบ ROI ปี 2570 (1 ปี) และ ROI สะสม 2 ปีถึง 2571 (รวมปันผล)</p>
+              </div>
+              <div class="segmented-control hg-proj-metric" role="tablist">
+                <button type="button" class="seg-btn active" data-hg-metric="1y" role="tab" aria-selected="true">ROI ปี 2570 (1Y)</button>
+                <button type="button" class="seg-btn" data-hg-metric="2y" role="tab" aria-selected="false">ROI สะสม 2 ปี (2571)</button>
+              </div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="hgProjectionChart" aria-label="กราฟเปรียบเทียบ ROI 3 สถานการณ์ของหุ้นนอกสายตาสหรัฐฯ"></canvas>
+            </div>
+          </div>
+
+          <div class="card proj-explorer-card mb-20">
+            <div class="proj-toolbar">
+              <div>
+                <h3 class="card-title">รายละเอียดประมาณการปี 2570–2571 รายหุ้น</h3>
+                <p class="card-sub">INMD และ UFPI ถูกคัดออก (REJECT) จึงไม่จัดทำ Financial Projection เพื่อหลีกเลี่ยงการชักนำลงทุนในหุ้นกับดัก</p>
+              </div>
+              <div class="segmented-control hg-proj-sc" role="tablist">
+                <button type="button" class="seg-btn active" data-hg-sc="all" role="tab" aria-selected="true">ทั้งหมด</button>
+                <button type="button" class="seg-btn" data-hg-sc="bull" role="tab" aria-selected="false">ดี (Bull)</button>
+                <button type="button" class="seg-btn" data-hg-sc="base" role="tab" aria-selected="false">ปานกลาง (Base)</button>
+                <button type="button" class="seg-btn" data-hg-sc="bear" role="tab" aria-selected="false">แย่ (Bear)</button>
+              </div>
+            </div>
+            <div class="proj-stock-pills" id="hgProjStockPills"></div>
+          </div>
+
+          <div class="proj-cards-stack" id="hgProjectionCards"></div>
+
+          <div class="two-col-asymmetric">
+            <div class="card">
+              <div class="card-head"><div><h3 class="card-title">ข้อจำกัดข้อมูลและข้อควรระวัง (Data Limitations)</h3></div></div>
+              <ul class="macro-risks-list" id="hgLimitationsList"></ul>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><h3 class="card-title">แหล่งอ้างอิงการตรวจหุ้นนอกสายตา</h3></div></div>
+              <ul class="sources-list" id="hgSourcesList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /#strategyViewHiddenGems -->
+  </main>
+
+  <!-- Footer & Disclaimer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong class="disclaimer-title">ข้อจำกัดความรับผิดชอบ (Disclaimer)</strong>
+        <p id="disclaimerText">กำลังโหลดข้อจำกัดความรับผิดชอบ...</p>
+      </div>
+      <div class="footer-meta">
+        <span>แพลตฟอร์มลงทุนหุ้นสหรัฐฯ ครบ 3 กลยุทธ์ ($ USD) · แหล่งข้อมูลจริง: <code>./data/us_*.json</code></span>
+        <div class="footer-links">
+          <a href="https://thtpk.github.io/SET_Investment/" target="_blank" rel="noopener noreferrer">🇹🇭 แพลตฟอร์มหุ้นไทย (SET) ↗</a>
+          <a id="repoFooterLink" href="https://github.com/ThTpk/Investment_Inter" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="stockDrawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badges" id="drawerBadges"></div>
+        <h2 class="drawer-title" id="drawerTitle">—</h2>
+        <p class="drawer-subtitle" id="drawerSubtitle">—</p>
+      </div>
+      <button type="button" class="btn-icon drawer-close" id="drawerCloseBtn" aria-label="ปิดหน้าต่างรายละเอียด">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script src="./app.js"></script>
+  <script src="./strategies.js"></script>
+</body>
+</html>
